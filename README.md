@@ -1,37 +1,42 @@
 # Portal IKA SMANSA 277 Sinjai
 
-Portal resmi untuk pendataan dan informasi alumni IKA SMANSA / 277 Sinjai.
+Aplikasi web berbasis Laravel untuk pendataan profil alumni, verifikasi kode QR, dan publikasi informasi komunitas IKA SMANSA 277 Sinjai.
 
 ## Fitur Utama
-- **Pendataan Alumni:** Pendaftaran dan pengelolaan profil alumni secara mandiri.
-- **Sistem QR Code:** Pembuatan QR Code otomatis untuk rujukan dan verifikasi profil.
-- **Dashboard Statistik:** Visualisasi data alumni yang interaktif.
-- **Manajemen Berita:** Pengelolaan berita dan informasi terbaru untuk komunitas.
 
-## Persyaratan Sistem
-- PHP 8.2 ke atas
-- MySQL atau MariaDB
-- Node.js & NPM (untuk Tailwind CSS)
+- Pendaftaran dan pengelolaan profil alumni IKA SMANSA 277 Sinjai secara mandiri
+- Pembuatan kode QR otomatis untuk rujukan dan verifikasi profil alumni
+- Dasbor visualisasi statistik persebaran data alumni
+- Manajemen publikasi berita dan informasi kegiatan komunitas
 
-## Cara Instalasi
-1. **Instal dependensi PHP:**
-   ```bash
-   composer install
-   ```
-2. **Instal dependensi JS:**
-   ```bash
-   npm install
-   ```
-3. **Konfigurasi Lingkungan:**
-   Salin file `env` menjadi `.env` lalu sesuaikan `app.baseURL` dan konfigurasi database.
-4. **Build Aset:**
-   ```bash
-   npm run build
-   ```
+## Prasyarat Sistem
 
-## Pengembangan
-- **Menjalankan Tailwind (Watch):** `npm run dev`
-- **Menjalankan Server Lokal:** `php spark serve`
+- PHP 8.2 atau lebih baru
+- Composer 2
+- Node.js 20 atau lebih baru dan npm
+- MySQL 8.0 atau MariaDB 10.6 atau SQLite
 
-## Lisensi
-[MIT](LICENSE)
+## Langkah Instalasi
+
+```bash
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
+php artisan storage:link
+php artisan migrate --seed
+npm run build
+```
+
+## Perintah Operasional Utama
+
+```bash
+# Jalankan server pengembangan lokal
+php artisan serve
+
+# Jalankan kompilasi aset mode pengembangan
+npm run dev
+
+# Jalankan pengujian otomatis
+composer test
+```
